@@ -9,6 +9,11 @@ use TeamTeaTime\Forum\Policies\CategoryPolicy;
 
 class ForumCategoryPolicy extends CategoryPolicy
 {
+    public function view(User $user, Category $category): bool
+    {
+        return $category->id == 1 && ($user->id == 1 || $user->id == 2);
+    }
+
     public function createThreadsWithoutApproval(User $user, Category $category): bool
     {
         return $user->id == 1;
